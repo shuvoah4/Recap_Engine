@@ -1,0 +1,19 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Local setup output
+SETUP_REPORT.txt
+
+# Media and rendered outputs (never commit episodes' media)
+*.mkv
+*.mp4
+*.mov
+*.wav
+*.mp3
+episodes/*/video/
+episodes/*/audio*/
+episodes/*/sample*/
+episodes/*/capcut_project/

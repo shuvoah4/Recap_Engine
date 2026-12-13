@@ -1,0 +1,77 @@
+RECAP ENGINE - HOW TO USE (EXE PACKAGE)
+========================================
+
+No Python installation is needed. Everything runs from
+recap-engine.exe in this folder. You need internet for the
+voice-generation step, and CapCut Desktop only if you want the
+editable project step.
+
+STEP 1 - UNZIP AND KEEP THE FOLDER TOGETHER
+Unzip Recap_Engine_v1.3.zip anywhere you like. Keep recap-engine.exe
+in this folder; run its commands from here or give your AI the
+full path to the exe.
+
+NOTE: Windows may show a blue "Windows protected your PC" warning
+because the exe is unsigned. Click "More info" -> "Run anyway".
+This is normal for small independent tools.
+
+STEP 2 - ADD YOUR MOVIE AND SUBTITLES
+Create folders like this inside this folder:
+    episodes\<film-year>\episode.json
+Copy episode.example.json to that location and fill in your film
+and subtitle file paths. Put an "input" folder here too if you like
+and drop the files in it, then point episode.json at them.
+Subtitles can be .srt or .vtt. No subtitle file? If the movie file
+itself contains a text subtitle track, the parse step extracts it
+automatically.
+
+STEP 3 - ASK YOUR AI TO RUN IT
+Open your AI tool (one that can run commands on your PC) in this
+folder and paste:
+
+    Make episode "<Film Name> (<Year>)" using recap-engine.exe in
+    this folder. Follow the pipeline and stop at the sample
+    approval gate to ask me.
+
+The AI drives the exe with these commands:
+    recap-engine.exe parse <episode>
+    recap-engine.exe build --episode <episode>
+    recap-engine.exe verify --episode <episode>
+    recap-engine.exe tts <episode>
+    recap-engine.exe trim <episode> ...
+    recap-engine.exe audiomap <episode> ...
+    recap-engine.exe render <episode> --max-seconds 60   (sample)
+    recap-engine.exe draft <episode> --render-dir sample1min --name <Title>_sample
+    recap-engine.exe render <episode>                    (full, after your approval)
+    recap-engine.exe qa <episode>
+    recap-engine.exe captions <episode>
+    recap-engine.exe otio <episode>
+Exact flags: run  recap-engine.exe <command> --help
+
+STEP 4 - APPROVAL GATES (YOU STAY IN CONTROL)
+1. The AI may ask you to pick the opening line / video title as
+   numbered options. Reply like: 1.A, 2.B
+2. It then renders a 60-second SAMPLE. Watch it, open the test
+   CapCut project if you installed CapCut, and reply approved -
+   or describe what to change. Nothing full renders before this.
+3. After approval it renders the full video, runs QA checks,
+   and generates the editable project + captions file.
+
+STEP 5 - YOUR FILES
+episodes\<film-year>\video\final.mp4      the finished video
+episodes\<film-year>\video\captions.srt   upload captions
+episodes\<film-year>\video\clips\         every beat as its own clip
+CapCut project (named after your film) appears in CapCut's
+project list after the draft step; restart CapCut if needed.
+Export from CapCut at the project's original resolution.
+
+TROUBLESHOOTING
+- "recap-engine.exe unfamiliar command": use the command names
+  exactly as listed above, lowercase with a hyphen.
+- Voice step fails without internet: reconnect and re-run; the
+  step skips lines already generated.
+- No subtitle track in the film and no .srt file: the parse step
+  will say so clearly. Get a subtitle file for the same movie.
+- CapCut preview black in a generated project: restart CapCut and
+  reopen; if it persists, ask your AI to regenerate the project
+  with --force.

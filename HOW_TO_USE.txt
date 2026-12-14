@@ -1,5 +1,5 @@
-RECAP ENGINE - HOW TO USE (EXE PACKAGE)
-========================================
+RECAP ENGINE - HOW TO USE (EXE PACKAGE v1.4)
+=============================================
 
 No Python installation is needed. Everything runs from
 recap-engine.exe in this folder. You need internet for the
@@ -7,7 +7,7 @@ voice-generation step, and CapCut Desktop only if you want the
 editable project step.
 
 STEP 1 - UNZIP AND KEEP THE FOLDER TOGETHER
-Unzip Recap_Engine_v1.3.zip anywhere you like. Keep recap-engine.exe
+Unzip Recap_Engine_v1.4.zip anywhere you like. Keep recap-engine.exe
 in this folder; run its commands from here or give your AI the
 full path to the exe.
 
@@ -37,23 +37,30 @@ The AI drives the exe with these commands:
     recap-engine.exe parse <episode>
     recap-engine.exe build --episode <episode>
     recap-engine.exe verify --episode <episode>
-    recap-engine.exe tts <episode>
-    recap-engine.exe trim <episode> ...
-    recap-engine.exe audiomap <episode> ...
-    recap-engine.exe render <episode> --max-seconds 60   (sample)
-    recap-engine.exe draft <episode> --render-dir sample1min --name <Title>_sample
-    recap-engine.exe render <episode>                    (full, after your approval)
+    recap-engine.exe sections <episode> --target-wpm 0
+    recap-engine.exe audiomap <episode> --audio audio_section_beats
+    recap-engine.exe render <episode> --audio-dir audio_section_beats --from-beat 1 --to-beat 50 --out-dir sample_section1
+    recap-engine.exe draft <episode> --render-dir sample_section1 --name <Title>_section1_sample
+    recap-engine.exe render <episode> --audio-dir audio_section_beats
     recap-engine.exe qa <episode>
     recap-engine.exe captions <episode>
     recap-engine.exe otio <episode>
 Exact flags: run  recap-engine.exe <command> --help
 
+ABOUT THE VOICE (v1.4 method)
+Narration is generated in 2-3 minute sections as one continuous
+read per section. There is NO words-per-minute limit: each read
+keeps its own natural pace (about 155-180 wpm), and the shots
+still cut under it beat by beat. The older per-line voice commands
+(tts / trim / audiomap --normalise) still exist for older episodes.
+
 STEP 4 - APPROVAL GATES (YOU STAY IN CONTROL)
 1. The AI may ask you to pick the opening line / video title as
    numbered options. Reply like: 1.A, 2.B
-2. It then renders a 60-second SAMPLE. Watch it, open the test
-   CapCut project if you installed CapCut, and reply approved -
-   or describe what to change. Nothing full renders before this.
+2. It then renders the first SECTION (about 2-3 minutes) as a
+   sample. Watch it, open the test CapCut project if you installed
+   CapCut, and reply approved - or describe what to change.
+   Nothing full renders before this.
 3. After approval it renders the full video, runs QA checks,
    and generates the editable project + captions file.
 
